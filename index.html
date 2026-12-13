@@ -281,7 +281,7 @@ button.env2:hover{background:#000}
     <p class="body rv">Revisamos tu solicitud y te llamamos en 24 horas.<br><b style="color:#fff">Puede que no encajemos. Para eso es la llamada.</b></p>
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
-      <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
+      <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
       <button class="env">Solicitar acceso ↵</button>
     </form>
   </div>
