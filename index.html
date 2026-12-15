@@ -191,6 +191,7 @@ button.env2:hover{background:#000}
 .obj-t{font-size:21px;margin-top:6px;line-height:1.35}.obj-t b{display:inline;font-size:inherit;margin:0}
 .partner span{line-height:1.2}.segundo{display:block;margin-top:6px;font-size:14px}
 @media(max-width:860px){.obj-t{font-size:18px}.cta,.mini{display:none!important}}
+form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,240,.18);grid-template-columns:1fr 1fr auto;align-items:end}form.casos .ct{grid-column:1/-1;margin:0;font-size:17px;color:#d8d6d1}form.casos .ct b{color:#fff}.env2{background:transparent;border:1px solid #f4f3f0;color:#f4f3f0;font:inherit;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:14px 22px;cursor:pointer}.env2:hover{background:#f4f3f0;color:#111}@media(max-width:860px){form.casos{grid-template-columns:1fr}.env2{width:100%}}
 </style>
 </head>
 <body>
@@ -284,6 +285,12 @@ button.env2:hover{background:#000}
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
       <button class="env">Solicitar acceso ↵</button>
     </form>
+    <form class="rv casos" data-form="casos">
+      <p class="ct">¿Aún no? <b>Te enviamos 3 casos reales en privado.</b></p>
+      <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="telefono" placeholder="WhatsApp *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required>
+      <input type="hidden" name="web" value="QUIERE CASOS REALES"><input type="hidden" name="negocio" value="(casos)">
+      <button class="env2">Recibir casos</button>
+    </form>
   </div>
 </section>
 
@@ -350,7 +357,7 @@ const REAL=/craftedpartners\.es$|github\.io$/.test(location.hostname);
 document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(f));Object.assign(d,{canal:'web-'+f.dataset.form,negocio:d.negocio,fecha:new Date().toISOString(),pagina:location.href});
  if(REAL)fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
- const b=f.querySelector('button');b.textContent='Recibido. Te llamamos en 24 horas.';b.disabled=true;}));
+ const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te llamamos en 24 horas.';b.disabled=true;}));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 addEventListener('scroll',()=>document.getElementById('up').classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
 </script>
