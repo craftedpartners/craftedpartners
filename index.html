@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crafted Partners</title>
+<title>Crafted Partners · Estrategia digital que ejecutamos por ti</title>
+<meta name="description" content="Consultoría de marketing digital. Analizamos tu negocio y tu competencia, diseñamos la estrategia de contenido y anuncios, y la ejecutamos por ti.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://craftedpartners.es/">
+<meta property="og:title" content="Crafted Partners · Estrategia digital que ejecutamos por ti">
+<meta property="og:description" content="Analizamos tu negocio y tu competencia, diseñamos la estrategia y la ejecutamos por ti. Cada mes ves de dónde salen tus clientes.">
+<meta property="og:image" content="https://craftedpartners.es/img/salon_v8.jpg?v=3">
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +34,7 @@ a{color:inherit}
 .menu a.acc{opacity:1;border-bottom:1px solid #f2f1ee;padding-bottom:2px}
 /* HERO */
 .hero{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 64px);overflow:hidden;background:#9c9a96}
-.hero .foto{position:absolute;inset:0;background:url(img/salon_v8.jpg?v=3) center/cover;transform:scale(1.08);filter:brightness(.6);transition:transform 2.4s cubic-bezier(.2,.7,.1,1),filter 1.8s ease}
+.hero .foto{position:absolute;inset:0;background:url(img/salon_v8.jpg?v=3) center/cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
 .hero.on .foto{transform:scale(1);filter:none}
 .cuadro{position:absolute;left:10.9%;top:19.8%;width:37.3%;height:40.7%;display:flex;flex-direction:column;justify-content:center;padding:2.2% 2.8%}
 .cuadro .kick{font-size:clamp(9px,.78vw,13px);margin-bottom:1vw;min-height:1.4em;color:#2b2c2e}
@@ -33,7 +42,7 @@ a{color:inherit}
 @keyframes blink{50%{opacity:0}}
 .cuadro h1{font-weight:400;font-size:clamp(16px,2.3vw,41px);line-height:1.08;letter-spacing:-.02em}
 .cuadro h1 b{font-weight:800}
-.w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(4px);transition:all .55s cubic-bezier(.2,.7,.2,1)}
+.w{display:inline-block}
 .w.in{opacity:1;transform:none;filter:none}
 .cuadro .mini{margin-top:1.2vw;font-size:clamp(10px,.85vw,14px);font-weight:800;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;opacity:0;transition:opacity .8s}
 .cuadro .mini.in{opacity:1}
@@ -105,6 +114,7 @@ input::placeholder{color:#8f8e8a}
 input:focus{border-color:#fff}
 button.env{grid-column:1/-1;justify-self:end;margin-top:22px;background:#f4f3f0;border:0;color:#111;font:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:background .25s,transform .15s}
 button.env:hover{background:#fff}button.env:active{transform:translateY(2px)}
+.priv{margin-top:28px;font-size:13px;color:#a9a8a4}.priv a{color:#d8d6d1}
 .micro{grid-column:1/-1;font-size:15px;color:#b3b2ae}
 footer{background:#0f1011;color:#bdbcb8;padding:44px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center}
@@ -114,7 +124,7 @@ footer .marca{font-size:20px;color:#eee}
 .rv.in{opacity:1;transform:none}
 #up{position:fixed;left:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .4s;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #up.on{opacity:1;pointer-events:auto}
-dialog#legal{max-width:560px;border:1px solid #111;padding:34px;font:inherit;color:#111}dialog#legal::backdrop{background:rgba(0,0,0,.5)}
+dialog#legal{max-width:600px;max-height:86vh;overflow:auto;margin:auto;border:1px solid #111;padding:34px;font:inherit;color:#111}dialog#legal::backdrop{background:rgba(0,0,0,.5)}
 dialog#legal button{float:right;border:0;background:none;font-size:24px;cursor:pointer}dialog#legal h3{margin-bottom:12px}dialog#legal p{margin-top:10px;font-size:15px;color:#333}
 .fijo{display:none}
 form.corto{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;background:rgba(236,234,230,.84);border:1px solid var(--line);padding:26px 28px}
@@ -291,6 +301,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
       <input type="hidden" name="web" value="QUIERE CASOS REALES"><input type="hidden" name="negocio" value="(casos)">
       <button class="env2">Recibir casos</button>
     </form>
+    <p class="priv rv">Usamos tus datos solo para llamarte o escribirte. <a href="#" onclick="legal.showModal();return false">Aviso de privacidad</a>.</p>
   </div>
 </section>
 
@@ -299,18 +310,26 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
   <div class="wrap">
     <h2 class="sec-t rv" style="margin-bottom:50px">Preguntas</h2>
     <div class="rv">
-    <details><summary>¿Qué tengo que hacer yo?</summary><p>Dar luz verde a la estrategia y grabar siguiendo nuestras directrices. Del resto nos encargamos nosotros.</p></details>
+    <details><summary>¿Qué tengo que hacer yo?</summary><p>Dar luz verde a la estrategia y grabar cuando haga falta. Del resto nos encargamos nosotros.</p></details>
     <details><summary>¿Necesito muchos seguidores?</summary><p>No. Lo que importa es que lleguen las personas adecuadas, no cuántas te siguen.</p></details>
     <details><summary>¿Los anuncios van incluidos?</summary><p>La gestión de las campañas, sí. Lo que inviertes en la plataforma va aparte y lo decidimos contigo.</p></details>
-    <details><summary>¿Y si no funciona?</summary><p>Fijamos contigo un objetivo por escrito. Si en 90 días no lo alcanzamos, te devolvemos la activación.</p></details>
+    <details><summary>¿Y si no funciona?</summary><p>Fijamos contigo un objetivo por escrito. Si no lo alcanzamos, te devolvemos la activación.</p></details>
     <details><summary>¿Cómo sé si funciona?</summary><p>Cada mes ves de dónde salen tus clientes y qué contenido los trae, y lo repasamos contigo.</p></details>
-    <details><summary>¿Qué pasa cuando solicito acceso?</summary><p>Revisamos tu negocio y, si vemos que podemos ayudarte, te llamamos en 24 horas laborables para una sesión de estrategia. La llamada no tiene coste.</p></details>
+    <details><summary>¿Qué pasa cuando solicito acceso?</summary><p>Revisamos tu solicitud y te llamamos en 24 horas para entender tu negocio. La llamada no tiene coste. Puede que no encajemos: para eso es la llamada.</p></details>
     </div>
   </div>
 </section>
 
 <footer><div class="wrap"><span class="marca">CRAFTED PARTNERS</span><span><a href="#" onclick="legal.showModal();return false">Aviso legal y privacidad</a> · craftedpartners.es</span></div></footer>
-<dialog id="legal"><button onclick="legal.close()" aria-label="Cerrar">×</button><h3>Aviso legal y privacidad</h3><p>Titular: Crafted Communications, S.L. · CIF B88082169 · Plaza de los Reyes Magos 13, 28007 Madrid · hugo@craftedpartners.es</p><p>Los datos del formulario se usan solo para revisar tu solicitud y llamarte. No se ceden a terceros. Puedes pedir su acceso, rectificación o borrado escribiendo al correo indicado.</p></dialog>
+<dialog id="legal"><button onclick="legal.close()" aria-label="Cerrar">×</button><h3>Aviso legal y privacidad</h3>
+<p><b>Titular del sitio:</b> Crafted Communications, S.L. · CIF B88082169 · Plaza de los Reyes Magos 13, 28007 Madrid · Contacto: hugobusinessmeetings@gmail.com</p>
+<p><b>Responsable del tratamiento:</b> Crafted Communications, S.L.</p>
+<p><b>Qué datos y para qué:</b> nombre, negocio, teléfono y, si la das, tu web o Instagram. Los usamos solo para revisar tu solicitud y contactarte por teléfono o WhatsApp.</p>
+<p><b>Base legal:</b> tu consentimiento al enviar el formulario y la aplicación, a petición tuya, de medidas precontractuales.</p>
+<p><b>Conservación:</b> mientras dure la relación comercial o, si no llegamos a trabajar juntos, un máximo de 12 meses.</p>
+<p><b>Destinatarios:</b> no cedemos tus datos a terceros. Se guardan en Google Workspace (Google), que actúa como encargado del tratamiento.</p>
+<p><b>Tus derechos:</b> puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo al correo de contacto. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<p><b>Cookies:</b> esta web no usa cookies propias de seguimiento.</p></dialog>
 
 
 
@@ -332,11 +351,10 @@ function intro(again){timers.forEach(clearTimeout);timers=[];const hero=document
  const T=a=>timers.push(setTimeout(...a));
  T([()=>hero.classList.add('on'),80]);
  const txt='CONSULTORÍA DE MARKETING DIGITAL';
- for(let i=0;i<=txt.length;i++)T([()=>ty.textContent=txt.slice(0,i),900+i*38]);
- const ws=h1.querySelectorAll('.w'),t0=900+txt.length*38+250;
- ws.forEach((w,i)=>T([()=>w.classList.add('in'),t0+i*110]));
- T([()=>mini.classList.add('in'),t0+ws.length*110+250]);
- bal.forEach((b,i)=>T([()=>b.classList.add('in'),t0+ws.length*110+500+i*160]));}
+ for(let i=0;i<=txt.length;i++)T([()=>ty.textContent=txt.slice(0,i),150+i*30]);
+ const ws=h1.querySelectorAll('.w');ws.forEach(w=>w.classList.add('in'));
+ T([()=>mini.classList.add('in'),400]);
+ bal.forEach((b,i)=>T([()=>b.classList.add('in'),600+i*160]));}
 function set(g,v){document.querySelectorAll('[data-g="'+g+'"] button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
  if(g=='h'){hv=v;document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[v]);document.getElementById('h1').innerHTML=words(H[v]);document.querySelectorAll('#h1 .w').forEach(w=>w.classList.add('in'));}
  }
