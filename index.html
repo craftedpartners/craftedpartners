@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://craftedpartners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -329,7 +330,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 <p><b>Conservación:</b> mientras dure la relación comercial o, si no llegamos a trabajar juntos, un máximo de 12 meses.</p>
 <p><b>Destinatarios:</b> no cedemos tus datos a terceros. Se guardan en Google Workspace (Google), que actúa como encargado del tratamiento.</p>
 <p><b>Tus derechos:</b> puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo al correo de contacto. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p><b>Cookies:</b> esta web no usa cookies propias de seguimiento.</p></dialog>
+<p><b>Cookies y medición:</b> esta web no usa cookies. Contamos las visitas de forma anónima y agregada con GoatCounter, sin identificarte.</p></dialog>
 
 
 
@@ -375,7 +376,12 @@ const REAL=/craftedpartners\.es$|github\.io$/.test(location.hostname);
 document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(f));Object.assign(d,{canal:'web-'+f.dataset.form,negocio:d.negocio,fecha:new Date().toISOString(),pagina:location.href});
  if(REAL)fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
+ ev('envio-'+f.dataset.form,'Formulario enviado: '+f.dataset.form);
  const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te llamamos en 24 horas.';b.disabled=true;}));
+// medición (GoatCounter): envíos y clics en SOLICITAR ACCESO
+function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
+document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Solicitar acceso')));
+document.querySelectorAll('.priv a, footer a').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 addEventListener('scroll',()=>document.getElementById('up').classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
 </script>
