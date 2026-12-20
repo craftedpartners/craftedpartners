@@ -19,9 +19,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Crafted Partners","alternateName":["Craftedpartners","Crafted Partners Consultoría"],"url":"https://craftedpartners.es/","logo":"https://craftedpartners.es/apple-touch-icon.png","image":"https://craftedpartners.es/img/salon_v8.jpg","description":"Consultoría de marketing digital. Analizamos tu negocio y tu competencia, diseñamos la estrategia de contenido y anuncios, y la ejecutamos por ti.","areaServed":"ES","legalName":"Crafted Communications, S.L.","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"}}</script>
 <script data-goatcounter="https://craftedpartners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/salon_movil2.webp?v=4" as="image" type="image/webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" href="/img/salon_v8.webp?v=4" as="image" type="image/webp" media="(min-width:861px)" fetchpriority="high">
 <style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/big-shoulders-display.woff2) format('woff2')}
 :root{--ink:#111214;--soft:#3f4042;--line:rgba(17,18,20,.16);--white:#f4f3f0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -31,7 +34,7 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 b,strong{font-weight:800}
 a{color:inherit}
 /* VIGA */
-.viga{position:sticky;top:0;z-index:50;height:64px;background:url(img/viga_barra.png) var(--bar) 0/auto 100% no-repeat,#18191b url(img/viga_liso.png) 0 0/auto 100% repeat-x;display:flex;align-items:center;color:#f2f1ee;box-shadow:0 10px 24px rgba(0,0,0,.35);--bar:300px}
+.viga{position:sticky;top:0;z-index:50;height:64px;background:url(img/viga_barra.webp) var(--bar) 0/auto 100% no-repeat,#18191b url(img/viga_liso.webp) 0 0/auto 100% repeat-x;display:flex;align-items:center;color:#f2f1ee;box-shadow:0 10px 24px rgba(0,0,0,.35);--bar:300px}
 .viga .marca{width:var(--bar);text-align:center}
 .viga .menu{margin-left:auto;padding-right:40px}
 .marca{font-family:'Big Shoulders Display';font-weight:800;font-size:24px;letter-spacing:.09em;text-decoration:none}
@@ -39,8 +42,8 @@ a{color:inherit}
 .menu a{text-decoration:none;opacity:.85}.menu a:hover{opacity:1}
 .menu a.acc{opacity:1;border-bottom:1px solid #f2f1ee;padding-bottom:2px}
 /* HERO */
-.hero{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 64px);overflow:hidden;background:#9c9a96}
-.hero .foto{position:absolute;inset:0;background:url(img/salon_v8.jpg?v=3) center/cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
+.hero{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 64px);overflow:hidden;background:#9c9a96 url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBACdASogABIAPu1kqE2ppaOiMAgBMB2JaQAAYZI4NexV3Rj8XfmsE3JQAAD+sjFuvbMnP77wgCmnRUx22a2KcTF4JN97r17xprt9NG8JKa4xtTzmzLYt4e8Pf2sPSvoVtITQNoGcD3mACUn3Tmz2eA1tNa7GgTa97kTvDVzLof2k75Kx4iTaVHbrqAazQLdXo/ejwUL69PAzz8Re8TQet/xVGgisIYti6HAA) center/cover}
+.hero .foto{position:absolute;inset:0;background:url(img/salon_v8.webp?v=4) center/cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
 .hero.on .foto{transform:scale(1);filter:none}
 .cuadro{position:absolute;left:10.9%;top:19.8%;width:37.3%;height:40.7%;display:flex;flex-direction:column;justify-content:center;padding:2.2% 2.8%}
 .cuadro .kick{font-size:clamp(9px,.78vw,13px);margin-bottom:1vw;min-height:1.4em;color:#2b2c2e}
@@ -56,9 +59,9 @@ a{color:inherit}
 .balda.in{opacity:1;transform:none}.balda:hover{letter-spacing:.2em}
 .hero-m{display:none}
 /* HORMIGÓN VIVO */
-.live{position:relative;background:#bdbbb7 url(img/hormigon.jpg) center/820px;isolation:isolate}
+.live{position:relative;background:#bdbbb7 url(img/hormigon.webp) center/820px;isolation:isolate}
 .live::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.34),rgba(255,255,255,0) 70%),linear-gradient(rgba(30,30,32,.08),rgba(30,30,32,.08));mix-blend-mode:soft-light;transition:opacity .4s}
-.live.dark{background:#1b1c1e url(img/hormigon_oscuro.jpg) center/820px;color:var(--white)}
+.live.dark{background:#1b1c1e url(img/hormigon_oscuro.webp) center/820px;color:var(--white)}
 .live.dark::before{background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.2),rgba(255,255,255,0) 70%);mix-blend-mode:screen}
 .dark .kick{color:#b3b2ae}
 .shake{animation:shake .32s cubic-bezier(.36,.07,.19,.97)}
@@ -152,7 +155,7 @@ button.env2:hover{background:#000}
 @media(max-width:860px){
  .marca{font-size:15px;letter-spacing:.04em}.menu{gap:12px;font-size:10px;letter-spacing:.06em}.menu a.acc{border:0}
  .viga{height:54px;--bar:150px}.viga .menu{padding-right:12px}
- .hero{aspect-ratio:835/570;height:auto;max-height:none}.hero .foto{background-image:url(img/salon_movil.jpg?v=3);background-position:center}
+ .hero{aspect-ratio:835/570;height:auto;max-height:none}.hero .foto{background-image:url(img/salon_movil.webp?v=4);background-position:center}
  .balda,.hero-m{display:none}
  .cuadro{left:7.7%;top:11.2%;width:85.9%;height:77.2%;padding:4% 6%}
  .cuadro .kick{font-size:2.3vw;margin-bottom:2.2vw;letter-spacing:.18em}
@@ -191,7 +194,7 @@ button.env2:hover{background:#000}
 .encaja.in .si li:nth-child(3){transition-delay:1.7s}.encaja.in .si li:nth-child(4){transition-delay:2.3s}
 @media(max-width:860px){
  section{padding:64px 0}
- .hero{aspect-ratio:790/1080}.hero .foto{background-image:url(img/salon_movil2.jpg?v=3)}
+ .hero{aspect-ratio:790/1080;background-image:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoXACAAPu1qrVEppaQiqAqpMB2JaQAA/ywAdF5ct1wwTzYRmutfRC8bUBwAAP701R/lz1q3qW5i0CJlIaaZcWa9S+trwxWSMExOrdOMu6qQynZakWXXnxZcj9YBx24hcbck4dIsyXlP7yc/gmn1EKU2XCnKceSWDKdX/cHFP3c90E97k0Gjpf3+wB0+1O2oSkXZeDktbQKQffpujFqA/BkmVsZBCIr8RFpYEQzvA6nDqRmcKRQAAA==)}.hero .foto{background-image:url(img/salon_movil2.webp?v=4)}
  .cuadro{left:5.3%;top:19.8%;width:90.8%;height:40.7%;padding:4.5% 6%}
  .cuadro .kick{font-size:2.4vw}.cuadro h1{font-size:6.2vw}.cuadro .mini{font-size:2.8vw}
  .tres{margin-top:40px}.pz,.in3{min-height:150px}.cara{padding:22px 22px}.pz .n{font-size:32px}.pz h3{font-size:19px;margin:8px 0 4px}.pz p{font-size:15px}
@@ -223,7 +226,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
   <div class="foto"></div>
   <div class="cuadro">
     <div class="kick"><span id="type"></span><span class="cur"></span></div>
-    <h1 id="h1"></h1>
+    <h1 id="h1"><span class="w in">Escala</span> <span class="w in">tu</span> <span class="w in">negocio</span> <span class="w in">con</span> <span class="w in">una</span> <span class="w in"><b>estrategia</b></span> <span class="w in"><b>digital</b></span> <span class="w in">que</span> <span class="w in">ejecutamos</span> <span class="w in">por</span> <span class="w in">ti.</span></h1>
     <a class="mini" id="mini" href="#acceso">Solicitar acceso →</a>
   </div>
   <a class="balda" href="#porque" style="top:23.6%">¿Por qué?</a>
@@ -231,7 +234,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
   <a class="balda" href="#que" style="top:44.4%">¿Qué?</a>
   <a class="balda" href="#encajamos" style="top:55%">¿Encajamos?</a>
 </header>
-<div class="hero-m"><div class="wrap"><div class="kick">Consultoría de marketing digital</div><h1 data-h></h1></div></div>
+<div class="hero-m"><div class="wrap"><div class="kick">Consultoría de marketing digital</div><h1 data-h>Escala tu negocio con una <b>estrategia digital</b> que ejecutamos por ti.</h1></div></div>
 
 <div class="live tramo">
 <section id="porque">
