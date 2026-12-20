@@ -54,7 +54,7 @@ a{color:inherit}
 .cuadro h1 b{font-weight:800}
 .w{display:inline-block}
 .w.in{opacity:1;transform:none;filter:none}
-.cuadro .mini{margin-top:1.2vw;font-size:clamp(10px,.85vw,14px);font-weight:800;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;opacity:0;transition:opacity .8s}
+.cuadro .mini{margin-top:1.2vw;font-size:clamp(10px,.85vw,14px);font-weight:800;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;opacity:0;display:inline-block;transition:opacity .8s,transform .4s cubic-bezier(.2,.7,.2,1)}
 .cuadro .mini.in{opacity:1}
 .balda{position:absolute;right:37.8%;text-align:right;font-size:clamp(11px,1.05vw,17px);font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4);opacity:0;transform:translateX(10px);transition:all .6s}
 .balda.in{opacity:1;transform:none}.balda:hover{letter-spacing:.2em}
@@ -77,7 +77,7 @@ section{padding:130px 0;scroll-margin-top:64px}
 .lead{font-size:clamp(24px,2.7vw,36px);line-height:1.18;letter-spacing:-.015em}
 p.body{font-size:18px;color:var(--soft);margin-top:22px;max-width:540px}
 .dark p.body{color:#cfcdc9}
-.cta{display:inline-block;margin-top:34px;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:letter-spacing .3s}
+.cta{display:inline-block;margin-top:34px;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:letter-spacing .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
 .cta:hover{letter-spacing:.24em}
 /* COMO: 3 piezas clicables */
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
@@ -110,6 +110,20 @@ p.body{font-size:18px;color:var(--soft);margin-top:22px;max-width:540px}
 .encaja li span{font-weight:800;width:18px}
 .encaja .no li{color:var(--soft)}
 /* FAQ */
+.pasa{margin-top:34px}.pasa .kick{margin-bottom:14px}
+.chips{display:grid;gap:10px;max-width:560px}
+.chips button{position:relative;text-align:left;font:inherit;font-size:17px;line-height:1.35;color:var(--ink);background:rgba(244,243,240,.5);border:1px solid rgba(17,18,20,.28);padding:14px 18px 14px 50px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:var(--ink)}
+.chips button::before{content:"";position:absolute;left:17px;top:50%;width:17px;height:17px;margin-top:-9px;border:1.5px solid currentColor;transition:border-color .25s}
+.chips button::after{content:"✓";position:absolute;left:19px;top:50%;font-size:14px;font-weight:800;transform:translateY(-50%) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.chips button[aria-pressed=true]::after{transform:translateY(-50%) scale(1)}
+.resp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.resp>div{overflow:hidden}.pasa.on .resp{grid-template-rows:1fr}
+.resp p{margin-top:20px;font-size:19px}.resp .cta{margin-top:18px}
+details.cl summary::after{transform:none}
+@media(max-width:860px){.chips button{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.resp,.chips button::after{transition:none}}
 details{border-top:1px solid var(--line);padding:24px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{font-size:21px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -122,7 +136,7 @@ form{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;font-size:18px;padding:14px 0;outline:none;transition:border-color .3s}
 input::placeholder{color:#8f8e8a}
 input:focus{border-color:#fff}
-button.env{grid-column:1/-1;justify-self:end;margin-top:22px;background:#f4f3f0;border:0;color:#111;font:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:background .25s,transform .15s}
+button.env{grid-column:1/-1;justify-self:end;margin-top:22px;background:#f4f3f0;border:0;color:#111;font:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
 button.env:hover{background:#fff}button.env:active{transform:translateY(2px)}
 .priv{margin-top:28px;font-size:13px;color:#a9a8a4}.priv a{color:#d8d6d1}
 .micro{grid-column:1/-1;font-size:15px;color:#b3b2ae}
@@ -244,7 +258,16 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <div class="rv">
       <p class="lead">¿Sabes qué está haciendo tu competencia para <b>quedarse con tus clientes</b>?</p>
       <p class="body">Muchos negocios publican sin saber <b>qué atrae a sus clientes</b>. Nosotros empezamos por ahí.</p>
-      <a class="cta" href="#acceso">Solicitar acceso</a>
+      <div class="pasa" id="pasa">
+        <div class="kick">¿Te pasa alguna de estas?</div>
+        <div class="chips">
+          <button type="button" aria-pressed="false" data-d="no-se-que-funciona">Publico, pero no sé qué me trae clientes.</button>
+          <button type="button" aria-pressed="false" data-d="competencia">Mi competencia se lleva clientes que podrían ser míos.</button>
+          <button type="button" aria-pressed="false" data-d="sin-tiempo">No tengo tiempo para estar con las redes.</button>
+          <button type="button" aria-pressed="false" data-d="agencia-no-funciono">Ya pagué a alguien y no funcionó.</button>
+        </div>
+        <div class="resp" aria-live="polite"><div><p>Cuéntanoslo en la llamada. <b>Te llamamos en 24 horas.</b></p><a class="cta" href="#acceso">Solicitar acceso</a></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -271,7 +294,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
       <p class="lead rv">Todo lo que hace falta para que te <b>conozcan</b>, te <b>elijan</b> y <b>vendas más</b>.</p>
     </div>
     <div class="empieza rv"><div class="kick">Para empezar</div><b>Auditoría de tu marca, tus canales y tu competencia. Plan de 90 días.</b></div>
-    <div class="empieza obj rv"><div class="kick">Caso real</div><p class="obj-t"><b>+30 reuniones con clientes interesados</b>,<br>desde una cuenta de Instagram que empezó de cero.</p></div>
+    <div class="empieza obj rv"><div class="kick">Caso real</div><p class="obj-t"><b>+<span class="cnt" data-n="30">30</span> reuniones con clientes interesados</b>,<br>desde una cuenta de Instagram que empezó de cero.</p></div>
     <div class="empieza obj rv"><div class="kick">Objetivo por escrito</div><p class="obj-t">Fijamos contigo <b>un objetivo por escrito</b>.<br>Si no lo alcanzamos, <b>te devolvemos la activación</b>.</p></div>
     <div class="partner rv"><span>Te acompañamos como tu <b>partner</b>.</span><a class="cta" href="#acceso">Solicitar acceso</a></div>
   </div>
@@ -305,7 +328,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
-      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
+      <input type="hidden" name="dolores" value=""><input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
     </form>
     <form class="rv casos" data-form="casos">
       <p class="ct">¿Aún no? <b>Te enviamos 3 casos reales en privado.</b></p>
@@ -396,6 +419,25 @@ document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('cl
 document.querySelectorAll('.priv a, footer a').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
+// ¿te pasa alguna de estas?
+const pasa=document.getElementById('pasa'),dol=document.querySelector('form[data-form="acceso"] [name=dolores]');
+pasa.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+ const sel=[...pasa.querySelectorAll('[aria-pressed=true]')];pasa.classList.toggle('on',sel.length>0);dol.value=sel.map(x=>x.textContent).join(' | ');
+ if(on&&!b.dataset.c){b.dataset.c=1;ev('dolor-'+b.dataset.d,'Te pasa: '+b.textContent)}}));
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// contador del caso real
+const cnt=document.querySelector('.cnt');if(cnt&&!quieto){const n=+cnt.dataset.n;cnt.textContent='0';new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);cnt.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),350)}),{threshold:.6}).observe(cnt)}
+// preguntas: se abren y cierran desde donde están, y se pueden interrumpir
+if(!quieto)document.querySelectorAll('#preguntas details').forEach(d=>{const s=d.querySelector('summary');let a=null;
+ s.addEventListener('click',e=>{e.preventDefault();const h0=d.offsetHeight;if(a)a.cancel();d.style.overflow='hidden';
+  const abrir=!d.open||d.classList.contains('cl');let h1;
+  if(abrir){d.classList.remove('cl');d.open=true;h1=d.offsetHeight}else{d.classList.add('cl');const c=getComputedStyle(d);h1=s.offsetHeight+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)}
+  a=d.animate({height:[h0+'px',h1+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+  a.onfinish=()=>{a=null;d.style.overflow='';if(d.classList.contains('cl')){d.classList.remove('cl');d.open=false}}})});
+// botones magnéticos (solo con ratón)
+if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.cta,button.env,#mini').forEach(b=>{
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.3;b.style.transform=`translate(${Math.max(-6,Math.min(6,x))}px,${Math.max(-4,Math.min(4,y))}px)`});
+ b.addEventListener('pointerleave',()=>b.style.transform='')});
 addEventListener('scroll',()=>document.getElementById('up').classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
 </script>
 </body>
