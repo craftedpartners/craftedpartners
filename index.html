@@ -395,6 +395,7 @@ function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcount
 document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Solicitar acceso')));
 document.querySelectorAll('.priv a, footer a').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
+document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
 addEventListener('scroll',()=>document.getElementById('up').classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
 </script>
 </body>
