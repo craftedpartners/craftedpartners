@@ -13,6 +13,11 @@
 <meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://craftedpartners.es/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Crafted Partners","alternateName":["Craftedpartners","Crafted Partners Consultoría"],"url":"https://craftedpartners.es/","logo":"https://craftedpartners.es/apple-touch-icon.png","image":"https://craftedpartners.es/img/salon_v8.jpg","description":"Consultoría de marketing digital. Analizamos tu negocio y tu competencia, diseñamos la estrategia de contenido y anuncios, y la ejecutamos por ti.","areaServed":"ES","legalName":"Crafted Communications, S.L.","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"}}</script>
 <script data-goatcounter="https://craftedpartners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -203,6 +208,7 @@ button.env2:hover{background:#000}
 .partner span{line-height:1.2}.segundo{display:block;margin-top:6px;font-size:14px}
 @media(max-width:860px){.obj-t{font-size:18px}.cta,.mini{display:none!important}}
 form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,240,.18);grid-template-columns:1fr 1fr auto;align-items:end}form.casos .ct{grid-column:1/-1;margin:0;font-size:17px;color:#d8d6d1}form.casos .ct b{color:#fff}form.casos .env2{background:#f4f3f0;border:0;color:#111;font:inherit;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:14px 22px;cursor:pointer}form.casos .env2:hover{background:#fff}@media(max-width:860px){form.casos{grid-template-columns:1fr}.env2{width:100%}}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -295,13 +301,13 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
-      <button class="env">Solicitar acceso ↵</button>
+      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
     </form>
     <form class="rv casos" data-form="casos">
       <p class="ct">¿Aún no? <b>Te enviamos 3 casos reales en privado.</b></p>
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="telefono" placeholder="WhatsApp *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required>
       <input type="hidden" name="web" value="QUIERE CASOS REALES"><input type="hidden" name="negocio" value="(casos)">
-      <button class="env2">Recibir casos</button>
+      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env2">Recibir casos</button>
     </form>
     <p class="priv rv">Usamos tus datos solo para llamarte o escribirte. <a href="#" onclick="legal.showModal();return false">Aviso de privacidad</a>.</p>
   </div>
@@ -375,9 +381,9 @@ document.querySelectorAll('.live').forEach(s=>s.addEventListener('pointermove',e
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwU3slN7ax-m5kVRKYW2CqWXsMwvykFcRG1jemk3ipjK5lgDKAL7UvVI61uCj_EF9Va/exec";
 const REAL=/craftedpartners\.es$|github\.io$/.test(location.hostname);
 document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
- const d=Object.fromEntries(new FormData(f));Object.assign(d,{canal:'web-'+f.dataset.form,negocio:d.negocio,fecha:new Date().toISOString(),pagina:location.href});
- if(REAL)fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
- ev('envio-'+f.dataset.form,'Formulario enviado: '+f.dataset.form);
+ const d=Object.fromEntries(new FormData(f));const bot=!!d.empresa_web;delete d.empresa_web;Object.assign(d,{canal:'web-'+f.dataset.form,negocio:d.negocio,fecha:new Date().toISOString(),pagina:location.href});
+ if(REAL&&!bot)fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
+ if(!bot)ev('envio-'+f.dataset.form,'Formulario enviado: '+f.dataset.form);
  const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te llamamos en 24 horas.';b.disabled=true;}));
 // medición (GoatCounter): envíos y clics en SOLICITAR ACCESO
 function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
