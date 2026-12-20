@@ -110,20 +110,7 @@ p.body{font-size:18px;color:var(--soft);margin-top:22px;max-width:540px}
 .encaja li span{font-weight:800;width:18px}
 .encaja .no li{color:var(--soft)}
 /* FAQ */
-.pasa{margin-top:34px}.pasa .kick{margin-bottom:14px}
-.chips{display:grid;gap:10px;max-width:560px}
-.chips button{position:relative;text-align:left;font:inherit;font-size:17px;line-height:1.35;color:var(--ink);background:rgba(244,243,240,.5);border:1px solid rgba(17,18,20,.28);padding:14px 18px 14px 50px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.chips button:hover{border-color:var(--ink)}
-.chips button::before{content:"";position:absolute;left:17px;top:50%;width:17px;height:17px;margin-top:-9px;border:1.5px solid currentColor;transition:border-color .25s}
-.chips button::after{content:"✓";position:absolute;left:19px;top:50%;font-size:14px;font-weight:800;transform:translateY(-50%) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.chips button[aria-pressed=true]::after{transform:translateY(-50%) scale(1)}
-.resp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
-.resp>div{overflow:hidden}.pasa.on .resp{grid-template-rows:1fr}
-.resp p{margin-top:20px;font-size:19px}.resp .cta{margin-top:18px}
 details.cl summary::after{transform:none}
-@media(max-width:860px){.chips button{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.resp,.chips button::after{transition:none}}
 details{border-top:1px solid var(--line);padding:24px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{font-size:21px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -258,16 +245,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <div class="rv">
       <p class="lead">¿Sabes qué está haciendo tu competencia para <b>quedarse con tus clientes</b>?</p>
       <p class="body">Muchos negocios publican sin saber <b>qué atrae a sus clientes</b>. Nosotros empezamos por ahí.</p>
-      <div class="pasa" id="pasa">
-        <div class="kick">¿Te pasa alguna de estas?</div>
-        <div class="chips">
-          <button type="button" aria-pressed="false" data-d="no-se-que-funciona">Publico, pero no sé qué me trae clientes.</button>
-          <button type="button" aria-pressed="false" data-d="competencia">Mi competencia se lleva clientes que podrían ser míos.</button>
-          <button type="button" aria-pressed="false" data-d="sin-tiempo">No tengo tiempo para estar con las redes.</button>
-          <button type="button" aria-pressed="false" data-d="agencia-no-funciono">Ya pagué a alguien y no funcionó.</button>
-        </div>
-        <div class="resp" aria-live="polite"><div><p>Cuéntanoslo en la llamada. <b>Te llamamos en 24 horas.</b></p><a class="cta" href="#acceso">Solicitar acceso</a></div></div>
-      </div>
+      <a class="cta" href="#acceso">Solicitar acceso</a>
     </div>
   </div>
 </section>
@@ -328,7 +306,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
-      <input type="hidden" name="dolores" value=""><input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
+      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
     </form>
     <form class="rv casos" data-form="casos">
       <p class="ct">¿Aún no? <b>Te enviamos 3 casos reales en privado.</b></p>
@@ -419,11 +397,6 @@ document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('cl
 document.querySelectorAll('.priv a, footer a').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
-// ¿te pasa alguna de estas?
-const pasa=document.getElementById('pasa'),dol=document.querySelector('form[data-form="acceso"] [name=dolores]');
-pasa.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
- const sel=[...pasa.querySelectorAll('[aria-pressed=true]')];pasa.classList.toggle('on',sel.length>0);dol.value=sel.map(x=>x.textContent).join(' | ');
- if(on&&!b.dataset.c){b.dataset.c=1;ev('dolor-'+b.dataset.d,'Te pasa: '+b.textContent)}}));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // contador del caso real
 const cnt=document.querySelector('.cnt');if(cnt&&!quieto){const n=+cnt.dataset.n;cnt.textContent='0';new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);cnt.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),350)}),{threshold:.6}).observe(cnt)}
