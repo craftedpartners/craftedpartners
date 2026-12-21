@@ -125,6 +125,7 @@ input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.
 input::placeholder{color:#8f8e8a}
 input:focus{border-color:#fff}
 button.env{grid-column:1/-1;justify-self:end;margin-top:22px;background:#f4f3f0;border:0;color:#111;font:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.gar{grid-column:1/-1;justify-self:end;margin:12px 0 0;font-size:13px;color:#a9a8a4;text-align:right}
 button.env:hover{background:#fff}button.env:active{transform:translateY(2px)}
 .priv{margin-top:28px;font-size:13px;color:#a9a8a4}.priv a{color:#d8d6d1}
 .micro{grid-column:1/-1;font-size:15px;color:#b3b2ae}
@@ -175,6 +176,7 @@ button.env2:hover{background:#000}
  #up{bottom:74px;left:auto;right:14px;width:40px;height:40px}
  .fijo{transition:opacity .3s,transform .3s}.fijo.off{opacity:0;transform:translateY(20px);pointer-events:none}
  button.env{justify-self:stretch}
+ .gar{justify-self:stretch;text-align:left}
  form.corto{grid-template-columns:1fr;padding:22px}
  footer{padding-bottom:90px}footer .wrap{flex-direction:column;gap:10px;align-items:flex-start}
  .hero-m h1{font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-.02em;margin-top:12px}
@@ -314,6 +316,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
       <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Solicitar acceso ↵</button>
+      <p class="gar">Objetivo por escrito. Si no lo alcanzamos, te devolvemos la activación.</p>
     </form>
     <form class="rv casos" data-form="casos">
       <p class="ct">¿Aún no? <b>Te enviamos 3 casos reales en privado.</b></p>
