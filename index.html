@@ -131,6 +131,11 @@ button.env:hover{background:#fff}button.env:active{transform:translateY(2px)}
 footer{background:#0f1011;color:#bdbcb8;padding:44px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center}
 footer .marca{font-size:20px;color:#eee}
+footer a{color:inherit}
+ol.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 8px;padding:0;max-width:900px}
+ol.pasos li{counter-increment:p;border-top:1px solid rgba(244,243,240,.25);padding-top:14px;font-size:16px;color:#d8d6d1;line-height:1.4}
+ol.pasos li::before{content:counter(p);display:block;font-family:'Big Shoulders Display';font-weight:800;font-size:28px;color:#fff;line-height:1;margin-bottom:8px}
+@media(max-width:860px){ol.pasos{grid-template-columns:1fr;gap:12px}ol.pasos li{display:flex;gap:14px;align-items:baseline}ol.pasos li::before{margin:0;font-size:22px;min-width:16px}}
 /* REVEAL */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -304,6 +309,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <h2 class="sec-t rv">Solicitar acceso</h2>
     <p class="lead rv" style="margin-top:22px">Te llamamos <b>en 24 horas</b> para entender tu negocio.</p>
     <p class="body rv">Revisamos tu solicitud antes de llamarte. La llamada no tiene coste.<br><b style="color:#fff">Puede que no encajemos. Para eso es la llamada.</b></p>
+    <ol class="pasos rv"><li>Te llamamos en 24 horas.</li><li>Si encajamos, auditamos tu marca y tu competencia.</li><li>Arrancamos el plan de 90 días.</li></ol>
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
@@ -335,7 +341,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
   </div>
 </section>
 
-<footer><div class="wrap"><span class="marca">CRAFTED PARTNERS</span><span><a href="#" onclick="legal.showModal();return false">Aviso legal y privacidad</a> · craftedpartners.es</span></div></footer>
+<footer><div class="wrap"><span class="marca">CRAFTED PARTNERS</span><span>Crafted Communications, S.L. · Madrid · <a href="mailto:contacto@craftedpartners.es">contacto@craftedpartners.es</a> · <a href="#" onclick="legal.showModal();return false">Aviso legal y privacidad</a></span></div></footer>
 <dialog id="legal"><button onclick="legal.close()" aria-label="Cerrar">×</button><h3>Aviso legal y privacidad</h3>
 <p><b>Titular del sitio:</b> Crafted Communications, S.L. · CIF B88082169 · Plaza de los Reyes Magos 13, 28007 Madrid · Contacto: <a href="mailto:contacto@craftedpartners.es">contacto@craftedpartners.es</a></p>
 <p><b>Responsable del tratamiento:</b> Crafted Communications, S.L.</p>
@@ -395,7 +401,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('subm
 // medición (GoatCounter): envíos y clics en SOLICITAR ACCESO
 function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
 document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Solicitar acceso')));
-document.querySelectorAll('.priv a, footer a').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
+document.querySelectorAll('.priv a, footer a[onclick]').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
