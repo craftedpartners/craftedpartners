@@ -307,9 +307,9 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 <section id="acceso">
   <div class="wrap">
     <h2 class="sec-t rv">Solicitar acceso</h2>
-    <p class="lead rv" style="margin-top:22px">Te llamamos <b>en 24 horas</b> para entender tu negocio.</p>
+    <p class="lead rv" style="margin-top:22px">Te llamamos <b>en 24 horas laborables</b> para entender tu negocio.</p>
     <p class="body rv">Revisamos tu solicitud antes de llamarte. La llamada no tiene coste.<br><b style="color:#fff">Puede que no encajemos. Para eso es la llamada.</b></p>
-    <ol class="pasos rv"><li>Te llamamos en 24 horas.</li><li>Si encajamos, auditamos tu marca y tu competencia.</li><li>Arrancamos el plan de 90 días.</li></ol>
+    <ol class="pasos rv"><li>Te llamamos en 24 horas laborables.</li><li>Si encajamos, auditamos tu marca y tu competencia.</li><li>Arrancamos el plan de 90 días.</li></ol>
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
@@ -336,7 +336,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <details><summary>¿Cuánto cuesta?</summary><p>Depende de tu negocio y de tu objetivo. Te lo decimos en la llamada, antes de empezar nada.</p></details>
 <details><summary>¿Y si no funciona?</summary><p>Fijamos contigo un objetivo por escrito. Si no lo alcanzamos, te devolvemos la activación.</p></details>
     <details><summary>¿Cómo sé si funciona?</summary><p>Cada mes ves de dónde salen tus clientes y qué contenido los trae, y lo repasamos contigo.</p></details>
-    <details><summary>¿Qué pasa cuando solicito acceso?</summary><p>Revisamos tu solicitud y te llamamos en 24 horas para entender tu negocio. La llamada no tiene coste. Puede que no encajemos: para eso es la llamada.</p></details>
+    <details><summary>¿Qué pasa cuando solicito acceso?</summary><p>Revisamos tu solicitud y te llamamos en 24 horas laborables para entender tu negocio. La llamada no tiene coste. Puede que no encajemos: para eso es la llamada.</p></details>
     </div>
   </div>
 </section>
@@ -397,7 +397,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('subm
  const d=Object.fromEntries(new FormData(f));const bot=!!d.empresa_web;delete d.empresa_web;Object.assign(d,{canal:'web-'+f.dataset.form,negocio:d.negocio,fecha:new Date().toISOString(),pagina:location.href});
  if(REAL&&!bot)fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(()=>{});
  if(!bot)ev('envio-'+f.dataset.form,'Formulario enviado: '+f.dataset.form);
- const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te llamamos en 24 horas.';b.disabled=true;}));
+ const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te llamamos en 24 horas laborables.';b.disabled=true;}));
 // medición (GoatCounter): envíos y clics en SOLICITAR ACCESO
 function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
 document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Solicitar acceso')));
