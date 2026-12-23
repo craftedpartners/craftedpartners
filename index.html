@@ -139,6 +139,7 @@ ol.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repe
 ol.pasos li{counter-increment:p;border-top:1px solid rgba(244,243,240,.25);padding-top:14px;font-size:16px;color:#d8d6d1;line-height:1.4}
 ol.pasos li::before{content:counter(p);display:block;font-family:'Big Shoulders Display';font-weight:800;font-size:28px;color:#fff;line-height:1;margin-bottom:8px}
 @media(max-width:860px){ol.pasos{grid-template-columns:1fr;gap:12px}ol.pasos li{display:flex;gap:14px;align-items:baseline}ol.pasos li::before{margin:0;font-size:22px;min-width:16px}}
+@media(min-width:861px){ol.pasos li::before{display:none}}
 /* REVEAL */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
