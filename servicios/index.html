@@ -198,12 +198,12 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 /* SERVICIOS */
 [hidden]{display:none!important}
 .js .tras{display:none}.js.listo .tras{display:block}
-#medidas{padding:80px 0 110px;min-height:calc(100vh - 64px);display:flex;align-items:center}#medidas .wrap{width:100%}
-.marco{max-width:760px;margin:44px auto 0;background:#eceae6;border:9px solid #1b1c1e;box-shadow:0 26px 50px rgba(0,0,0,.28);padding:38px 40px 34px;min-height:430px;display:flex;flex-direction:column}
+#medidas{padding:36px 0 60px;min-height:calc(100vh - 64px);display:flex;align-items:center}#medidas .wrap{width:100%}
+.marco{max-width:760px;margin:26px auto 0;background:#eceae6;border:9px solid #1b1c1e;box-shadow:0 26px 50px rgba(0,0,0,.28);padding:28px 40px 22px;min-height:430px;display:flex;flex-direction:column}
 .marco .kick{display:flex;justify-content:space-between}
 .marco h2{font-size:clamp(23px,2.5vw,32px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:14px 0 4px;outline:none}
 .marco .ay{color:var(--soft);font-size:16px}
-.ops{display:grid;gap:10px;margin-top:22px}
+.ops{display:grid;gap:8px;margin-top:18px}
 .ops button{font:inherit;font-size:18px;color:var(--ink);text-align:left;background:transparent;border:1px solid rgba(17,18,20,.3);padding:14px 18px;min-height:54px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:background .25s}
 .ops button:hover{background:#fff}.ops button[aria-pressed=true]{background:#111214;color:#fff;border-color:#111214}.ops button[aria-pressed=true]::after{content:"✓"}
 .pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px;min-height:70px}
@@ -268,7 +268,7 @@ const Q=[
   ['boca','Vivo del boca a boca y hay meses flojos','contenido','El boca a boca funciona, pero no decides cuándo llega. Tu contenido te enseña a gente que todavía no te conoce.'],
   ['precio','Me escriben, pero solo preguntan el precio','contenido','Quien solo pregunta el precio aún no sabe por qué elegirte. Se lo contamos en tus vídeos, antes de que te escriba.'],
   ['google','Me buscan en Google y sale antes mi competencia','google','Vemos quién sale antes que tú y por qué, y trabajamos esas búsquedas.'],
-  ['medida','No lo tengo claro']]},
+  ['medida','Podría tener más clientes, pero me falta un plan']]},
  {k:'hueco',q:'¿Podrías atender a más clientes ahora?',ay:'',o:[['si','Sí, tengo hueco'],['pocos','Sí, pero pocos'],['no','Ahora mismo no']]},
  {k:'quien',q:'¿Quién lleva hoy tu marketing?',ay:'',o:[['yo','Yo, cuando saco tiempo'],['equipo','Alguien de mi equipo'],['fuera','Una agencia o un freelance'],['probado','Nadie. Ya lo probé y no funcionó'],['nadie','Nadie todavía']]}];
 const R={dolor:new Set,hueco:new Set,quien:new Set},$=s=>document.querySelector(s);let n=0;
@@ -283,9 +283,9 @@ const fin=()=>{document.documentElement.classList.add('listo');const caja=$('#sv
  document.querySelectorAll('.te,.re').forEach(e=>e.remove());document.querySelectorAll('.sv').forEach(e=>{const s=e.querySelector('small');s.dataset.t??=s.textContent;s.textContent=s.dataset.t;e.open=false});
  [...d,...['contenido','google','web','anuncios'].filter(i=>!d.includes(i))].forEach(i=>caja.append(document.getElementById(i)));
  d.forEach((i,j)=>{const e=document.getElementById(i),t=document.createElement('span');t.className='te';t.textContent='Lo que nos has contado';e.querySelector('summary>span').prepend(t);const mio=el.filter(o=>o[2]===i);e.querySelector('small').textContent=mio.map(o=>o[1]).join('. ')+'.';const c=document.createElement('div');c.className='re';mio.forEach(o=>{const p=document.createElement('p');p.textContent=o[3];c.append(p)});e.querySelector('.cu').prepend(c);if(!j)e.open=true});
- const m=$('#medida');duda?caja.before(m):caja.after(m);m.style.margin=duda?'0 0 44px':'';
+ const m=$('#medida'),mh=m.querySelector('h3');mh.dataset.t??=mh.textContent;mh.textContent=duda?'Tu plan, en una semana.':mh.dataset.t;duda?caja.before(m):caja.after(m);m.style.margin=duda?'0 0 44px':'';
  $('#tl').textContent=d.length?'Te encaja':'A medida';
- $('#porque').textContent=R.hueco.has('no')?'Si ahora no puedes atender a más gente, podemos dejarlo preparado para cuando tengas hueco.':d.length?'Empezaríamos por aquí. Debajo tienes el resto de servicios.':'Si no lo tienes claro, empezamos por mirar tu negocio. Debajo tienes todos los servicios.';
+ $('#porque').textContent=R.hueco.has('no')?'Si ahora no puedes atender a más gente, podemos dejarlo preparado para cuando tengas hueco.':d.length?'Empezaríamos por aquí. Debajo tienes el resto de servicios.':'El plan sale de mirar tu negocio y tu competencia. Debajo tienes todos los servicios.';
  ev('servicios-listo','Servicios: termina las preguntas');$('#lista').scrollIntoView();$('#tl').focus({preventScroll:true})};
 $('#marco').hidden=false;pinta();
 document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.addEventListener('click',()=>ev('clic-casos-precio','Clic en Pedir casos y precio')));
