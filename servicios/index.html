@@ -215,9 +215,10 @@ details.sv{padding:26px 0}.sv summary{font-size:clamp(23px,2.6vw,34px);letter-sp
 .sv .te{display:inline-block;background:#111214;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;margin-bottom:9px}
 .cu{padding-top:20px}.cu ul{list-style:none;max-width:720px}.cu li{padding:10px 0;border-top:1px solid var(--line);font-size:18px}
 .cu .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}.cu .pl p{margin:0;max-width:none;background:rgba(236,234,230,.84);padding:18px 20px;font-size:16px}.cu .pl b{display:block;color:var(--ink);font-size:18px}
-.cu .nt{font-size:16px}
+.cu .nt{font-size:16px}.cu .re{padding-bottom:18px}.cu .re p{margin:0 0 8px;max-width:720px;font-size:19px;color:var(--ink)}
 .amed{margin-top:56px;border:1px solid var(--line);background:rgba(236,234,230,.84);padding:28px 30px}.amed h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.015em}.amed p{margin-top:10px;font-size:18px;color:var(--soft);max-width:760px}
-@media(max-width:860px){#medidas{padding:34px 0 60px;display:block;min-height:0}#medidas .sec-t{font-size:46px}.marco{margin-top:22px;padding:22px 18px 16px;border-width:7px;min-height:400px}.ops button{font-size:17px}#lista{padding-top:56px}.cu .pl{grid-template-columns:1fr}.cu li{font-size:17px}.js:not(.listo) .fijo{display:none}.wrap{padding:0 20px}}
+#marco{scroll-margin-top:84px}@media(min-width:861px){.ops.dos{grid-template-columns:1fr 1fr}.ops.dos button:last-child:nth-child(odd){grid-column:1/-1}.ops.dos button{font-size:17px;line-height:1.3}}
+@media(max-width:860px){#medidas{padding:34px 0 60px;display:block;min-height:0}#medidas .sec-t{font-size:46px}.ops{gap:8px;margin-top:16px}.ops button{padding:10px 14px;min-height:48px;line-height:1.25}.marco{margin-top:22px;padding:22px 18px 16px;border-width:7px;min-height:400px}.ops button{font-size:17px}#lista{padding-top:56px}.cu .pl{grid-template-columns:1fr}.cu li{font-size:17px}.js:not(.listo) .fijo{display:none}.wrap{padding:0 20px}}
 @media(max-width:860px){.js.listo .menu a.acc{display:none}}
 </style>
 </head>
@@ -263,21 +264,30 @@ details.sv{padding:26px 0}.sv summary{font-size:clamp(23px,2.6vw,34px);letter-sp
 <script>
 {
 const Q=[
- {k:'dolor',q:'¿Qué te gustaría resolver primero?',ay:'Puedes marcar más de una.',multi:1,o:[['contenido','Tengo redes, pero no me traen clientes'],['google','Quiero que me encuentren en Google, sin hacer redes'],['web','Entran en mi web y no me llaman'],['medida','No lo tengo claro']]},
+ {k:'dolor',q:'¿Cuál es tu caso?',ay:'Puedes marcar más de una.',multi:1,o:[
+  ['redes','Tengo redes, pero no me traen clientes','contenido','Miramos qué busca tu cliente y qué le funciona a tu competencia. Con eso decidimos qué publicar.'],
+  ['boca','Vivo del boca a boca y hay meses flojos','contenido','El boca a boca funciona, pero no decides cuándo llega. Tu contenido te enseña a gente que todavía no te conoce.'],
+  ['precio','Me escriben, pero solo preguntan el precio','contenido','Quien solo pregunta el precio aún no sabe por qué elegirte. Se lo contamos en tus vídeos, antes de que te escriba.'],
+  ['agenda','Tengo la agenda llena, pero quiero elegir a mis clientes','contenido','Enseñamos el trabajo que quieres hacer y para quién es, para que te escriba más gente así y puedas elegir.'],
+  ['google','Me buscan en Google y sale antes mi competencia','google','Vemos quién sale antes que tú y por qué, y trabajamos esas búsquedas.'],
+  ['web','Entran en mi web y no me llaman','web','Buscamos qué les frena y lo cambiamos.'],
+  ['medida','No lo tengo claro']]},
  {k:'hueco',q:'¿Podrías atender a más clientes ahora?',ay:'',o:[['si','Sí, tengo hueco'],['pocos','Sí, pero pocos'],['no','Ahora mismo no']]},
- {k:'quien',q:'¿Quién lleva hoy tu marketing?',ay:'',o:[['yo','Yo, cuando puedo'],['equipo','Alguien de mi equipo'],['fuera','Una agencia o un freelance'],['nadie','Nadie']]}];
-const R={dolor:new Set,hueco:new Set,quien:new Set},$=s=>document.querySelector(s);let n=0;
+ {k:'quien',q:'¿Quién lleva hoy tu marketing?',ay:'',o:[['yo','Yo, cuando saco tiempo'],['equipo','Alguien de mi equipo'],['fuera','Una agencia o un freelance'],['probado','Nadie. Ya lo probé y no funcionó'],['nadie','Nadie todavía']]}];
+/* Con la agenda llena no preguntamos si tiene hueco, sino qué clientes quiere */
+const HUECO=Q[1],ELEGIR={k:'clientes',q:'¿Qué clientes te gustaría tener?',ay:'',o:[['pagan','Los que pagan mejor'],['encajan','Los que piden el trabajo que más me gusta'],['ambos','Las dos cosas']]};
+const R={dolor:new Set,hueco:new Set,clientes:new Set,quien:new Set},$=s=>document.querySelector(s);let n=0;
 const REAL=/craftedpartners\.es$/.test(location.hostname);
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwU3slN7ax-m5kVRKYW2CqWXsMwvykFcRG1jemk3ipjK5lgDKAL7UvVI61uCj_EF9Va/exec";
 const ev=(path,title)=>{if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})};
 const pinta=foco=>{const x=Q[n],s=R[x.k];$('#num').textContent=(n+1)+' de '+Q.length;$('#q').textContent=x.q;$('#ay').textContent=x.ay;$('#ops').replaceChildren(...x.o.map(([id,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',s.has(id));b.onclick=()=>{if(x.multi){s.has(id)?s.delete(id):s.add(id);b.setAttribute('aria-pressed',s.has(id));$('#seguir').disabled=!s.size}else{s.clear();s.add(id);sigue()}};return b}));
- $('#atras').style.visibility=n?'visible':'hidden';$('#seguir').hidden=!x.multi;$('#seguir').disabled=!s.size;if(foco)$('#q').focus({preventScroll:true})};
-const sigue=()=>{const x=Q[n];R[x.k].forEach(id=>ev('servicios-'+x.k+'-'+id,'Servicios: '+x.o.find(o=>o[0]===id)[1]));if(n<Q.length-1){n++;pinta(1)}else fin()};
+ $('#atras').style.visibility=n?'visible':'hidden';$('#seguir').hidden=!x.multi;$('#seguir').disabled=!s.size;$('#ops').classList.toggle('dos',x.o.length>5);if(foco){$('#q').focus({preventScroll:true});if($('#marco').getBoundingClientRect().top<64)$('#marco').scrollIntoView()}};
+const sigue=()=>{const x=Q[n];R[x.k].forEach(id=>ev('servicios-'+x.k+'-'+id,'Servicios: '+x.o.find(o=>o[0]===id)[1]));if(!n){Q[1]=R.dolor.has('agenda')?ELEGIR:HUECO;R[(Q[1]===ELEGIR?HUECO:ELEGIR).k].clear()}if(n<Q.length-1){n++;pinta(1)}else fin()};
 $('#seguir').onclick=sigue;$('#atras').onclick=()=>{n--;pinta(1)};
-const fin=()=>{document.documentElement.classList.add('listo');const caja=$('#svs'),d=['contenido','google','web'].filter(i=>R.dolor.has(i)),duda=R.dolor.has('medida');
- document.querySelectorAll('.te').forEach(e=>e.remove());document.querySelectorAll('.sv').forEach(e=>e.open=false);
+const fin=()=>{document.documentElement.classList.add('listo');const caja=$('#svs'),el=Q[0].o.filter(o=>o[2]&&R.dolor.has(o[0])),d=['contenido','google','web'].filter(i=>el.some(o=>o[2]===i)),duda=R.dolor.has('medida');
+ document.querySelectorAll('.te,.re').forEach(e=>e.remove());document.querySelectorAll('.sv').forEach(e=>{const s=e.querySelector('small');s.dataset.t??=s.textContent;s.textContent=s.dataset.t;e.open=false});
  [...d,...['contenido','google','web','anuncios'].filter(i=>!d.includes(i))].forEach(i=>caja.append(document.getElementById(i)));
- d.forEach((i,j)=>{const e=document.getElementById(i),t=document.createElement('span');t.className='te';t.textContent='Lo que nos has contado';e.querySelector('summary>span').prepend(t);if(!j)e.open=true});
+ d.forEach((i,j)=>{const e=document.getElementById(i),t=document.createElement('span');t.className='te';t.textContent='Lo que nos has contado';e.querySelector('summary>span').prepend(t);const mio=el.filter(o=>o[2]===i);e.querySelector('small').textContent=mio.map(o=>o[1]).join('. ')+'.';const c=document.createElement('div');c.className='re';mio.forEach(o=>{const p=document.createElement('p');p.textContent=o[3];c.append(p)});e.querySelector('.cu').prepend(c);if(!j)e.open=true});
  const m=$('#medida');duda?caja.before(m):caja.after(m);m.style.margin=duda?'0 0 44px':'';
  $('#tl').textContent=d.length?'Te encaja':'A medida';
  $('#porque').textContent=R.hueco.has('no')?'Si ahora no puedes atender a más gente, podemos dejarlo preparado para cuando tengas hueco.':d.length?'Empezaríamos por aquí. Debajo tienes el resto de servicios.':'Si no lo tienes claro, empezamos por mirar tu negocio. Debajo tienes todos los servicios.';
