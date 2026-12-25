@@ -289,7 +289,7 @@ const fin=()=>{document.documentElement.classList.add('listo');const caja=$('#sv
  d.forEach((i,j)=>{const e=document.getElementById(i),t=document.createElement('span');t.className='te';t.textContent='Lo que nos has contado';e.querySelector('summary>span').prepend(t);const mio=el.filter(o=>o[2]===i);e.querySelector('small').textContent=mio.map(o=>o[1]).join('. ')+'.';const c=document.createElement('div');c.className='re';mio.forEach(o=>{const p=document.createElement('p');p.textContent=o[3];c.append(p)});e.querySelector('.cu').prepend(c);if(!j)e.open=true});
  const m=$('#medida'),mh=m.querySelector('h3');mh.dataset.t??=mh.innerHTML;mh.innerHTML=duda?'Tu plan, <b>en una semana</b>.':mh.dataset.t;duda?caja.before(m):caja.after(m);m.style.margin=duda?'0 0 44px':'';
  $('#tl').textContent=d.length?'Te encaja':'A medida';
- $('#porque').innerHTML=R.hueco.has('no')?'Si ahora no puedes atender a más gente, podemos dejarlo preparado para cuando tengas hueco.':d.length?'Empezaríamos por aquí. Debajo tienes el resto de servicios.':'El plan sale de mirar <b>tu negocio y tu competencia</b>.<br>Debajo tienes todos los servicios.';
+ $('#porque').innerHTML=R.hueco.has('no')?'Si ahora no puedes atender a más gente, podemos dejarlo preparado para cuando tengas hueco.':d.length?'Empezaríamos por aquí. Debajo tienes el resto de servicios.':'El plan sale de mirar <b>tu&nbsp;negocio y tu&nbsp;competencia</b>.<br>Debajo tienes todos los servicios.';
  ev('servicios-listo','Servicios: termina las preguntas');$('#lista').scrollIntoView();$('#tl').focus({preventScroll:true})};
 $('#marco').hidden=false;pinta();
 document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.addEventListener('click',()=>ev('clic-casos-precio','Clic en Pedir casos y precio')));
