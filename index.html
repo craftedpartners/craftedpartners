@@ -43,21 +43,22 @@ a{color:inherit}
 .menu{display:flex;gap:34px;font-size:12px;font-weight:700;letter-spacing:.18em}
 .menu a{text-decoration:none;opacity:.85}.menu a:hover{opacity:1}
 .menu a.acc{opacity:1;border-bottom:1px solid #f2f1ee;padding-bottom:2px}
-/* HERO */
+/* HERO: la sala es siempre 16:9 a todo el ancho; si la ventana es baja se recorta, y el cuadro y sus textos se mueven con la foto */
+.sala{position:absolute;left:0;width:100%;aspect-ratio:16/9;top:35%;transform:translateY(-35%)}
 .hero{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 64px);overflow:hidden;background:#9c9a96 url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBACdASogABIAPu1kqE2ppaOiMAgBMB2JaQAAYZI4NexV3Rj8XfmsE3JQAAD+sjFuvbMnP77wgCmnRUx22a2KcTF4JN97r17xprt9NG8JKa4xtTzmzLYt4e8Pf2sPSvoVtITQNoGcD3mACUn3Tmz2eA1tNa7GgTa97kTvDVzLof2k75Kx4iTaVHbrqAazQLdXo/ejwUL69PAzz8Re8TQet/xVGgisIYti6HAA) center/cover}
 .hero .foto{position:absolute;inset:0;background:url(img/salon_v8.webp?v=4) center/cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
 .hero.on .foto{transform:scale(1);filter:none}
 .cuadro{position:absolute;left:10.9%;top:19.8%;width:37.3%;height:40.7%;display:flex;flex-direction:column;justify-content:center;padding:2.2% 2.8%}
-.cuadro .kick{font-size:clamp(9px,.78vw,13px);margin-bottom:1vw;min-height:1.4em;color:#2b2c2e}
+.cuadro .kick{font-size:max(9px,.78vw);margin-bottom:1vw;min-height:1.4em;color:#2b2c2e}
 .cuadro .kick .cur{display:inline-block;width:1px;height:1em;background:#111;vertical-align:-2px;margin-left:2px;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.cuadro h1{font-weight:400;font-size:clamp(16px,2.3vw,41px);line-height:1.08;letter-spacing:-.02em}
+.cuadro h1{font-weight:400;font-size:2.3vw;line-height:1.08;letter-spacing:-.02em}
 .cuadro h1 b{font-weight:800}
-.w{display:inline-block}
-.w.in{opacity:1;transform:none;filter:none}
-.cuadro .mini{margin-top:1.2vw;font-size:clamp(10px,.85vw,14px);font-weight:800;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;opacity:0;display:inline-block;transition:opacity .8s,transform .4s cubic-bezier(.2,.7,.2,1)}
+/* El titular lleva sus tres líneas fijas: ningún navegador decide dónde cortarlo */
+.l{display:block;white-space:nowrap}
+.cuadro .mini{margin-top:1.2vw;font-size:max(10px,.85vw);font-weight:800;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;opacity:0;display:inline-block;transition:opacity .8s,transform .4s cubic-bezier(.2,.7,.2,1)}
 .cuadro .mini.in{opacity:1}
-.balda{position:absolute;right:37.8%;text-align:right;font-size:clamp(11px,1.05vw,17px);font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4);opacity:0;transform:translateX(10px);transition:all .6s}
+.balda{position:absolute;right:37.8%;text-align:right;font-size:max(11px,1.05vw);font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4);opacity:0;transform:translateX(10px);transition:all .6s}
 .balda.in{opacity:1;transform:none}.balda:hover{letter-spacing:.2em}
 /* HORMIGÓN VIVO */
 .live{position:relative;background:#bdbbb7 url(img/hormigon.webp) center/820px;isolation:isolate}
@@ -122,7 +123,7 @@ input::placeholder{color:#8f8e8a}
 input:focus{border-color:#fff}
 button.env{grid-column:1/-1;justify-self:end;margin-top:22px;background:#f4f3f0;border:0;color:#111;font:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
 .gar{grid-column:1/-1;justify-self:end;margin:12px 0 0;font-size:14px;color:#c4c3bf;text-align:right}
-h1,h2,.lead,summary,.kick,.obj-t{text-wrap:balance}p,li,dd{text-wrap:pretty}
+h2,.lead,summary,.kick,.obj-t{text-wrap:balance}p,li,dd{text-wrap:pretty}
 form.hecho input,form.hecho .gar,form.hecho .ct{opacity:.45}
 p.ok{text-wrap:pretty;margin-top:18px;padding:18px 22px;border:1px solid rgba(244,243,240,.4);font-size:18px;color:#fff;outline:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -173,7 +174,7 @@ button.env2:hover{background:#000}
  .partner{flex-direction:column;align-items:flex-start}
  section{padding:84px 0}
 }
-@media(prefers-reduced-motion:reduce){.rv,.w{opacity:1;transform:none;filter:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}}
 
 /* V11: tramos continuos */
 .tramo>section{background:none}
@@ -208,7 +209,18 @@ button.env2:hover{background:#000}
 @media(max-width:860px){.obj-t{font-size:18px}.cta,.mini{display:none!important}}
 form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,240,.18);grid-template-columns:1fr 1fr auto;align-items:end}form.casos .ct{grid-column:1/-1;margin:0;font-size:17px;color:#d8d6d1}form.casos .ct b{color:#fff}form.casos .env2{background:#f4f3f0;border:0;color:#111;font:inherit;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:14px 22px;cursor:pointer}form.casos .env2:hover{background:#fff}@media(max-width:860px){form.casos{grid-template-columns:1fr}.env2{width:100%}}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-@media(max-width:860px){.menu a.acc{display:none}.menu{gap:16px}}
+@media(max-width:860px){.menu a.acc{display:none}.menu{gap:16px}.sala{height:100%;aspect-ratio:auto;top:0;transform:none}}
+/* MÓVIL TUMBADO: la foto ancha, con el cuadro entero a la vista */
+@media(max-width:860px) and (min-aspect-ratio:1/1){
+ .hero{aspect-ratio:16/9;max-height:calc(100vh - 54px)}.hero .foto{background-image:url(img/salon_v8.webp?v=4)}
+ .sala{height:auto;aspect-ratio:16/9;top:35%;transform:translateY(-35%)}
+ .cuadro{left:10.9%;top:19.8%;width:37.3%;height:40.7%;padding:2.2% 2.8%}
+ .cuadro .kick{font-size:1.15vw;margin-bottom:1vw}.cuadro h1{font-size:2.5vw}
+ .balda{display:block;font-size:1.4vw}.fijo{padding:10px}
+}
+/* PANTALLAS GRANDES: todo crece a la vez, para que no quede pequeño en un monitor o un proyector */
+@media(min-width:2200px) and (min-height:1200px){.viga,.live,footer,dialog{zoom:1.4}.hero{max-height:calc(100vh - 90px)}}
+@media(min-width:3400px) and (min-height:1800px){.viga,.live,footer,dialog{zoom:2.1}.hero{max-height:calc(100vh - 134px)}}
 </style>
 </head>
 <body>
@@ -220,16 +232,18 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 </div>
 
 <header class="hero" id="hero">
+  <div class="sala">
   <div class="foto"></div>
   <div class="cuadro">
     <div class="kick"><span id="type">Consultora de marketing digital</span><span class="cur" aria-hidden="true"></span></div>
-    <h1 id="h1"><span class="w in">Escala</span> <span class="w in">tu</span> <span class="w in">negocio</span> <span class="w in">con</span> <span class="w in">una</span> <span class="w in"><b>estrategia</b></span> <span class="w in"><b>digital</b></span> <span class="w in">que</span> <span class="w in">ejecutamos</span> <span class="w in">por</span> <span class="w in">ti.</span></h1>
+    <h1 id="h1"><span class="l">Escala tu negocio con</span> <span class="l">una <b>estrategia digital</b></span> <span class="l">que ejecutamos por ti.</span></h1>
     <a class="mini" id="mini" href="#acceso">Solicitar acceso →</a>
   </div>
   <a class="balda" href="#porque" style="top:23.6%">¿Por qué?</a>
   <a class="balda" href="#metodo" style="top:34%">¿Cómo?</a>
   <a class="balda" href="#que" style="top:44.4%">¿Qué?</a>
   <a class="balda" href="#encajamos" style="top:55%">¿Encajamos?</a>
+  </div>
 </header>
 
 <div class="live tramo">
@@ -356,7 +370,7 @@ document.querySelectorAll('.pz').forEach(p=>p.addEventListener('click',e=>{e.sto
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // luz que sigue al ratón
-document.querySelectorAll('.live').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+document.querySelectorAll('.live').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),z=s.currentCSSZoom||1;s.style.setProperty('--mx',(e.clientX-r.left)/z+'px');s.style.setProperty('--my',(e.clientY-r.top)/z+'px');}));
 // formularios: envían al mismo sistema que la web actual (solo en el dominio real)
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwU3slN7ax-m5kVRKYW2CqWXsMwvykFcRG1jemk3ipjK5lgDKAL7UvVI61uCj_EF9Va/exec";
 const REAL=/craftedpartners\.es$|github\.io$/.test(location.hostname);

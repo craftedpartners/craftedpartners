@@ -219,6 +219,10 @@ details.sv{padding:26px 0}.sv summary{font-size:clamp(23px,2.6vw,34px);letter-sp
 .amed{margin-top:56px;border:1px solid var(--line);background:rgba(236,234,230,.84);padding:28px 30px}.amed h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.015em}.amed p{margin-top:10px;font-size:18px;color:var(--soft);max-width:760px}
 #marco{scroll-margin-top:84px}@media(max-width:860px){#medidas{padding:34px 0 60px;display:block;min-height:0}#medidas .sec-t{font-size:46px}.ops{gap:8px;margin-top:16px}.ops button{padding:10px 14px;min-height:48px;line-height:1.25}.marco{margin-top:22px;padding:22px 18px 16px;border-width:7px;min-height:400px}.ops button{font-size:17px}#lista{padding-top:56px}.cu .pl{grid-template-columns:1fr}.cu li{font-size:17px}.js:not(.listo) .fijo{display:none}.wrap{padding:0 20px}}
 @media(max-width:860px){.js.listo .menu a.acc{display:none}}
+@media(min-width:600px) and (max-width:860px){#medidas{min-height:calc(100vh - 54px)}}
+/* PANTALLAS GRANDES: todo crece a la vez, para que no quede pequeño en un monitor o un proyector */
+@media(min-width:2200px) and (min-height:1200px){.viga,.live,footer,dialog{zoom:1.4}#medidas{min-height:calc(100vh / 1.4 - 64px)}}
+@media(min-width:3400px) and (min-height:1800px){.viga,.live,footer,dialog{zoom:2.1}#medidas{min-height:calc(100vh / 2.1 - 64px)}}
 </style>
 </head>
 <body>
@@ -268,7 +272,7 @@ const Q=[
   ['boca','Vivo del boca a boca y hay meses flojos','contenido','El boca a boca funciona, pero no decides cuándo llega. Tu contenido te enseña a gente que todavía no te conoce.'],
   ['precio','Me escriben, pero solo preguntan el precio','contenido','Quien solo pregunta el precio aún no sabe por qué elegirte. Se lo contamos en tus vídeos, antes de que te escriba.'],
   ['google','Me buscan en Google y sale antes mi competencia','google','Vemos quién sale antes que tú y por qué, y trabajamos esas búsquedas.'],
-  ['medida','Podría tener más clientes, pero me falta un plan']]},
+  ['medida','Podría tener más clientes']]},
  {k:'hueco',q:'¿Podrías atender a más clientes ahora?',ay:'',o:[['si','Sí, tengo hueco'],['pocos','Sí, pero pocos'],['no','Ahora mismo no']]},
  {k:'quien',q:'¿Quién lleva hoy tu marketing?',ay:'',o:[['yo','Yo, cuando saco tiempo'],['equipo','Alguien de mi equipo'],['fuera','Una agencia o un freelance'],['probado','Nadie. Ya lo probé y no funcionó'],['nadie','Nadie todavía']]}];
 const R={dolor:new Set,hueco:new Set,quien:new Set},$=s=>document.querySelector(s);let n=0;
