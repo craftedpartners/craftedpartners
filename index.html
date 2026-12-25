@@ -377,9 +377,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('subm
  ok.textContent=f.dataset.form==='casos'?'Recibido'+(nom?', '+nom:'')+'. Te enviamos los casos por WhatsApp al '+tel+'.':'Recibido'+(nom?', '+nom:'')+'. En 24 horas laborables te enviamos los casos por WhatsApp al '+tel+' y te llamamos para entender tu negocio.';
  f.classList.add('hecho');f.after(ok);ok.focus({preventScroll:true});
  if(f.dataset.form==='acceso'){const c=document.querySelector('form.casos');if(c)c.style.display='none';}}));
-// medición (GoatCounter): envíos y clics en SOLICITAR ACCESO
+// medición (GoatCounter): envíos y clics en VER CASOS
 function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
-document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Solicitar acceso')));
+document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Ver casos')));
 document.querySelectorAll('.priv a, footer a[onclick]').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
 const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
 document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
