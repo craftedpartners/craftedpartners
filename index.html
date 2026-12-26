@@ -221,6 +221,36 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 /* PANTALLAS GRANDES: todo crece a la vez, para que no quede pequeño en un monitor o un proyector */
 @media(min-width:2200px) and (min-height:1200px){.viga,.live,footer,dialog{zoom:1.4}.hero{max-height:calc(100vh - 90px)}}
 @media(min-width:3400px) and (min-height:1800px){.viga,.live,footer,dialog{zoom:2.1}.hero{max-height:calc(100vh - 134px)}}
+/* BOTONES: chapas de acero del mismo material que la viga. Al acercarse, entra la luz de la ventana de la portada, con su misma inclinación */
+.cta,.cuadro .mini,.fijo,button.env,button.env2{isolation:isolate;overflow:hidden;border:0;border-radius:2px;color:#f4f3f0;text-decoration:none;text-shadow:0 1px 0 rgba(0,0,0,.55);background:#1c1d1f url(img/acero.webp) center/auto 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.6),1px 1px 2px rgba(0,0,0,.4),4px 5px 12px rgba(0,0,0,.26);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.cta,.cuadro .mini,button.env,button.env2{position:relative}
+.cta{padding:17px 26px;letter-spacing:.16em}
+.cuadro .mini{align-self:flex-start;padding:.95em 1.5em;margin-top:1.5vw}
+.cta::before,.cuadro .mini::before,.fijo::before,button.env::before,button.env2::before{content:"";position:absolute;inset:0 -40%;z-index:-1;pointer-events:none;background:linear-gradient(113deg,transparent 30%,rgba(255,249,238,.3) 34%,rgba(255,249,238,.3) 49%,rgba(255,249,238,.05) 51%,rgba(255,249,238,.05) 54%,rgba(255,249,238,.24) 56%,rgba(255,249,238,.24) 70%,transparent 75%);transform:translateX(-80%);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.cta::after,.cuadro .mini::after,.fijo::after,button.env:not(:disabled)::after{content:"→";display:inline-block;margin-left:.75em;letter-spacing:0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.dark .cta,.dark button.env{color:#111214;text-shadow:0 1px 0 rgba(255,255,255,.5);background:linear-gradient(rgba(214,212,207,.62),rgba(200,198,193,.62)),#d3d1cc url(img/hormigon.webp) center/520px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.25),1px 1px 2px rgba(0,0,0,.5),5px 7px 16px rgba(0,0,0,.4)}
+.dark .cta::before,.dark button.env::before{background:linear-gradient(113deg,transparent 30%,rgba(255,253,248,.8) 34%,rgba(255,253,248,.8) 49%,rgba(255,253,248,.25) 51%,rgba(255,253,248,.25) 54%,rgba(255,253,248,.7) 56%,rgba(255,253,248,.7) 70%,transparent 75%)}
+.menu a:not(.acc){background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+input:not(.hp){background:linear-gradient(#f4f3f0,#f4f3f0) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.2,.7,.2,1)}input:not(.hp):focus{background-size:100% 1px}
+@media(hover:hover){
+ .cta:hover,.cuadro .mini:hover,.fijo:hover,button.env:not(:disabled):hover,button.env2:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.5),1px 2px 3px rgba(0,0,0,.35),9px 13px 24px rgba(0,0,0,.32)}
+ .cta:hover{letter-spacing:.16em}
+ .cta:hover::before,.cuadro .mini:hover::before,.fijo:hover::before,button.env:not(:disabled):hover::before,button.env2:not(:disabled):hover::before{transform:none}
+ .cta:hover::after,.cuadro .mini:hover::after,.fijo:hover::after,button.env:not(:disabled):hover::after{transform:translateX(5px)}
+ .menu a:not(.acc):hover{background-size:100% 1px}
+ summary::after{transition:transform .45s cubic-bezier(.2,.7,.2,1)}details:not([open]) summary:hover::after{transform:rotate(90deg)}
+}
+.cta:active,.cuadro .mini:active,.fijo:active,button.env:not(:disabled):active,button.env2:not(:disabled):active{transform:translateY(1px);transition-duration:.1s}
+/* en el móvil no hay ratón: la luz cruza una vez el botón fijo cada vez que aparece */
+@media(hover:none){.fijo:not(.off)::before{animation:pasa 1.7s cubic-bezier(.4,.1,.3,1) .9s 1 both}}
+@keyframes pasa{from{transform:translateX(-80%)}to{transform:translateX(80%)}}
+@media(prefers-reduced-motion:reduce){.cta,.mini,.fijo,button.env,button.env2,.cta::before,.mini::before,.fijo::before,button.env::before,button.env2::before,.cta::after,.mini::after,.fijo::after,button.env::after{transition:none!important;animation:none!important}}
+/* PORTADA: al señalar una pregunta, la sala baja la luz y su balda se queda encendida */
+.penumbra{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(ellipse 15% 9% at 72% var(--y,24%),rgba(255,247,232,.24) 0,rgba(255,247,232,.08) 55%,rgba(10,11,13,.27) 100%)}
+.balda{transition:opacity .6s,transform .5s cubic-bezier(.2,.7,.2,1),text-underline-offset .4s}.balda:hover{letter-spacing:.12em}
+@media(hover:hover){.sala:has(.balda:hover) .penumbra{opacity:1}.balda.in:hover{text-underline-offset:9px}
+ .cara:not(.b),.pz:hover .cara:not(.b){background-image:linear-gradient(113deg,transparent 34%,rgba(17,18,20,.11) 37%,rgba(17,18,20,.11) 41%,rgba(255,253,248,.8) 44%,rgba(255,253,248,.8) 60%,rgba(17,18,20,.11) 63%,rgba(17,18,20,.11) 66%,transparent 69%);background-size:260% 100%;background-position:150% 0;background-repeat:no-repeat;transition:background-position 1s cubic-bezier(.2,.7,.1,1)}
+ .pz:hover .cara:not(.b){background-color:rgba(236,234,230,.86);background-size:260% 100%;background-repeat:no-repeat;background-position:50% 0}.pz .plus{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.pz:hover .plus{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -233,11 +263,11 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
 
 <header class="hero" id="hero">
   <div class="sala">
-  <div class="foto"></div>
+  <div class="foto"></div><div class="penumbra"></div>
   <div class="cuadro">
     <div class="kick"><span id="type">Consultora de marketing digital</span><span class="cur" aria-hidden="true"></span></div>
     <h1 id="h1"><span class="l">Escala tu negocio con</span> <span class="l">una <b>estrategia digital</b></span> <span class="l">que ejecutamos por ti.</span></h1>
-    <a class="mini" id="mini" href="#acceso">Ver casos →</a>
+    <a class="mini" id="mini" href="#acceso">Ver casos</a>
   </div>
   <a class="balda" href="#porque" style="top:23.6%">¿Por qué?</a>
   <a class="balda" href="#metodo" style="top:34%">¿Cómo?</a>
@@ -315,7 +345,7 @@ form.casos{margin-top:56px;padding-top:30px;border-top:1px solid rgba(244,243,24
     <form class="rv" data-form="acceso">
       <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
       <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
-      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Recibir casos ↵</button>
+      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Recibir casos</button>
       <p class="gar">Objetivo por escrito. Si no lo alcanzamos, te devolvemos la activación.</p>
     </form>
     <p class="priv rv">Usamos tus datos solo para llamarte o escribirte. <a href="#" onclick="legal.showModal();return false">Aviso de privacidad</a>.</p>
@@ -391,10 +421,8 @@ if(!quieto)document.querySelectorAll('#preguntas details').forEach(d=>{const s=d
   if(abrir){d.classList.remove('cl');d.open=true;h1=d.offsetHeight}else{d.classList.add('cl');const c=getComputedStyle(d);h1=s.offsetHeight+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)}
   a=d.animate({height:[h0+'px',h1+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
   a.onfinish=()=>{a=null;d.style.overflow='';if(d.classList.contains('cl')){d.classList.remove('cl');d.open=false}}})});
-// botones magnéticos (solo con ratón)
-if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.cta,button.env,#mini').forEach(b=>{
- b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.3;b.style.transform=`translate(${Math.max(-6,Math.min(6,x))}px,${Math.max(-4,Math.min(4,y))}px)`});
- b.addEventListener('pointerleave',()=>b.style.transform='')});
+// la penumbra de la portada se centra en la balda de la pregunta señalada
+document.querySelectorAll('.balda').forEach((b,i)=>b.addEventListener('pointerenter',()=>document.querySelector('.penumbra').style.setProperty('--y',[24,34.4,45,55.4][i]+'%')));
 addEventListener('scroll',()=>document.getElementById('up').classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
 </script>
 </body>
