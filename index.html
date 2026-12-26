@@ -251,6 +251,24 @@ input:not(.hp){background:linear-gradient(#f4f3f0,#f4f3f0) 0 100%/0 1px no-repea
 @media(hover:hover){.sala:has(.balda:hover) .penumbra{opacity:1}.balda.in:hover{text-underline-offset:9px}
  .cara:not(.b),.pz:hover .cara:not(.b){background-image:linear-gradient(113deg,transparent 34%,rgba(17,18,20,.11) 37%,rgba(17,18,20,.11) 41%,rgba(255,253,248,.8) 44%,rgba(255,253,248,.8) 60%,rgba(17,18,20,.11) 63%,rgba(17,18,20,.11) 66%,transparent 69%);background-size:260% 100%;background-position:150% 0;background-repeat:no-repeat;transition:background-position 1s cubic-bezier(.2,.7,.1,1)}
  .pz:hover .cara:not(.b){background-color:rgba(236,234,230,.86);background-size:260% 100%;background-repeat:no-repeat;background-position:50% 0}.pz .plus{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.pz:hover .plus{transform:rotate(90deg)}}
+
+/* VER CASOS: el formulario se ve entero al llegar */
+#acceso{padding:96px 0 110px}
+.pide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(32px,4.4vw,72px);align-items:center}
+.pide .sec-t{font-size:clamp(56px,6.6vw,100px)}.pide .lead{margin-top:26px}.pide .body{margin-top:14px}
+form.placa{margin:0;padding:34px 34px 28px;gap:18px 18px;background:rgba(236,234,230,.95);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.placa label{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;font-size:14px;font-weight:700;min-width:0}.placa small{font-size:13px;font-weight:400;color:#55565a}
+.placa label input{width:100%;background:#fff;border:1px solid #77787a;border-radius:2px;color:#111;font-size:17px;font-weight:400;padding:13px 14px}
+.placa label input:focus{border-color:#111;box-shadow:0 0 0 1px #111}.placa label input:user-invalid{border-color:#a3271b}
+.placa button.env{justify-self:stretch;margin-top:6px;padding:21px 24px;font-size:14px}
+.placa button.env:not(:disabled){color:#f4f3f0;text-shadow:0 1px 0 rgba(0,0,0,.55);background:#1c1d1f url(img/acero.webp) center/auto 100%}
+.pide .body span{display:inline-block}form.placa.hecho .env{display:none}
+#up.fuera{opacity:0;pointer-events:none}
+.placa .gar{justify-self:stretch;text-align:center;margin:0;font-size:15px;color:#2c2d30}
+.placa .priv{grid-column:1/-1;margin:0;text-align:center;font-size:12.5px;color:#55565a}.placa .priv a{color:#2c2d30}
+.placa p.ok{grid-column:1/-1;margin:0;color:#111;border-color:#77787a;font-size:17px}
+@media(max-width:860px){#acceso{padding:28px 0 56px}.pide{grid-template-columns:1fr;gap:16px}.pide .sec-t{font-size:clamp(42px,12.4vw,72px)}.pide .lead{margin-top:10px;font-size:clamp(16.5px,5vw,24px)}.pide .body{margin-top:4px;font-size:15.5px}
+ form.placa{padding:16px 16px 16px;gap:10px}@media(min-width:600px){form.placa{grid-template-columns:1fr 1fr;gap:12px 14px}}.placa label{gap:5px}.placa label input{padding:9px 12px}.placa button.env{padding:17px}}
 </style>
 </head>
 <body>
@@ -338,17 +356,19 @@ input:not(.hp){background:linear-gradient(#f4f3f0,#f4f3f0) 0 100%/0 1px no-repea
 
 <section id="acceso">
   <div class="wrap">
-    <h2 class="sec-t rv">Ver casos</h2>
-    <p class="lead rv" style="margin-top:22px">Te enviamos <b>3 casos reales</b> por WhatsApp.</p>
-    <p class="body rv">Después te llamamos para entender tu negocio. La llamada no tiene coste.<br><b style="color:#fff">Puede que no encajemos. Para eso es la llamada.</b></p>
-    <ol class="pasos rv"><li>Te enviamos los casos y te llamamos en 24&nbsp;horas laborables.</li><li>Si encajamos, auditamos tu marca y tu&nbsp;competencia.</li><li>Arrancamos el plan de 90 días.</li></ol>
-    <form class="rv" data-form="acceso">
-      <input name="nombre" placeholder="Nombre *" autocomplete="name" required><input name="negocio" placeholder="Negocio *" autocomplete="organization" required>
-      <input name="telefono" placeholder="Teléfono *" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required><input name="web" placeholder="Web o Instagram (opcional)">
-      <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Recibir casos</button>
-      <p class="gar">Objetivo por escrito. Si no lo alcanzamos, te devolvemos la activación.</p>
-    </form>
-    <p class="priv rv">Usamos tus datos solo para llamarte o escribirte. <a href="#" onclick="legal.showModal();return false">Aviso de privacidad</a>.</p>
+    <div class="pide">
+      <div class="rv">
+        <h2 class="sec-t">Ver casos</h2>
+        <p class="lead">Te enviamos <b>3 casos reales</b> por WhatsApp.</p>
+        <p class="body"><span>Te llamamos en 24&nbsp;horas laborables.</span> <span>La&nbsp;llamada no tiene coste.</span></p>
+      </div>
+      <form class="placa rv" data-form="acceso">
+        <label>Nombre<input name="nombre" autocomplete="name" required></label><label>Negocio<input name="negocio" autocomplete="organization" required></label>
+        <label>Tu WhatsApp<input name="telefono" type="tel" inputmode="tel" pattern="^\+?[0-9 ]{9,15}$" title="Escribe un teléfono de 9 cifras" autocomplete="tel" required></label><label><span>Web o Instagram <small>(opcional)</small></span><input name="web"></label>
+        <input class="hp" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="env">Recibir casos</button>
+        <p class="priv">Usamos tus datos solo para llamarte o escribirte. <a href="#" onclick="legal.showModal();return false">Aviso de privacidad</a>.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -388,6 +408,9 @@ input:not(.hp){background:linear-gradient(#f4f3f0,#f4f3f0) 0 100%/0 1px no-repea
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const txt=ty.textContent.toUpperCase();ty.setAttribute('aria-label',txt);ty.textContent='';
   for(let i=0;i<=txt.length;i++)T(()=>ty.textContent=txt.slice(0,i),150+i*30);}
  T(()=>mini.classList.add('in'),400);bal.forEach((b,i)=>T(()=>b.classList.add('in'),600+i*160));})();
+// al entrar con un enlace directo (#acceso), se recoloca cuando cargan las letras, salvo que la persona ya se haya movido
+(function(){if(!location.hash)return;const t=document.getElementById(location.hash.slice(1));if(!t)return;let m=false;const q=()=>m=true;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,q,{once:true,passive:true}));
+ const c=()=>{if(!m)t.scrollIntoView({behavior:'instant',block:'start'})};document.fonts.ready.then(()=>requestAnimationFrame(c));addEventListener('load',()=>requestAnimationFrame(c));})();
 // piezas del cómo
 document.querySelectorAll('.pz').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();p.classList.toggle('open');}));
 // aparición al bajar
@@ -405,13 +428,13 @@ document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('subm
  const b=f.querySelector('button');b.textContent=f.dataset.form==='casos'?'Recibido. Te los enviamos por WhatsApp.':'Recibido. Te enviamos los casos y te llamamos.';b.disabled=true;
  const ok=document.createElement('p');ok.className='ok';ok.setAttribute('role','status');ok.tabIndex=-1;const nom=(d.nombre||'').trim().split(' ')[0],tel=(d.telefono||'').replace(/ /g,'\u00a0');
  ok.textContent=f.dataset.form==='casos'?'Recibido'+(nom?', '+nom:'')+'. Te enviamos los casos por WhatsApp al '+tel+'.':'Recibido'+(nom?', '+nom:'')+'. En 24 horas laborables te enviamos los casos por WhatsApp al '+tel+' y te llamamos para entender tu negocio.';
- f.classList.add('hecho');f.after(ok);ok.focus({preventScroll:true});
+ f.classList.add('hecho');(f.classList.contains('placa')?f.querySelector('.env').after(ok):f.after(ok));ok.focus({preventScroll:true});
  if(f.dataset.form==='acceso'){const c=document.querySelector('form.casos');if(c)c.style.display='none';}}));
 // medición (GoatCounter): envíos y clics en VER CASOS
 function ev(path,title){if(REAL&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true});}
 document.querySelectorAll('a[href="#acceso"]').forEach(a=>a.addEventListener('click',()=>ev('clic-acceso-'+(a.classList.contains('fijo')?'barra-movil':a.closest('.viga')?'menu':a.id==='mini'?'portada':'seccion'),'Clic en Ver casos')));
 document.querySelectorAll('.priv a, footer a[onclick]').forEach(a=>a.addEventListener('click',()=>ev('abre-aviso-legal','Abre aviso legal')));
-const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>fijo.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(document.getElementById('acceso'));
+const fijo=document.querySelector('.fijo');new IntersectionObserver(es=>es.forEach(e=>{fijo.classList.toggle('off',e.isIntersecting);document.getElementById('up').classList.toggle('fuera',e.isIntersecting)}),{threshold:.15}).observe(document.getElementById('acceso'));
 document.querySelectorAll('#preguntas details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;const t=d.querySelector('summary').textContent.trim();ev('faq-'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Abre pregunta: '+t)}}));
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // preguntas: se abren y cierran desde donde están, y se pueden interrumpir
